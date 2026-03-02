@@ -10,19 +10,34 @@ plugins {
 
 android {
     namespace = "com.pratik.learning.familyTree"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.pratik.learning.familyTree"
         minSdk = 27
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 108
+        versionName = "1.0.8"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    signingConfigs {
+        create("release") {
+            storeFile = file("/Users/pratik1.vishwakarma/Downloads/Project/FamilyTree/App/FamilyTree/familyTreeApp.jks")
+            storePassword = "krpratik1434@"
+            keyAlias = "familytreee"
+            keyPassword = "krpratik1434@"
+            enableV1Signing = true
+            enableV2Signing = true
+        }
+    }
+
     buildTypes {
+        debug {
+            isMinifyEnabled = false
+            isShrinkResources = false
+        }
         release {
             isMinifyEnabled = true
             isShrinkResources = true
@@ -61,6 +76,10 @@ dependencies {
     implementation(libs.androidx.lifecycle.process)
     implementation(libs.androidx.compose.animation.graphics)
     implementation(libs.androidx.compose.foundation)
+    implementation(libs.firebase.appcheck.playintegrity)
+    implementation(libs.firebase.analytics)
+    implementation(libs.firebase.firestore)
+    implementation(libs.androidx.glance)
 
     // Testing Navigation
     androidTestImplementation(libs.androidx.navigation.testing)
@@ -82,6 +101,8 @@ dependencies {
     implementation(libs.hilt.android)
     kapt(libs.hilt.compiler)
     implementation(libs.hilt.navigation.compose)
+    implementation(libs.hilt.work)
+    kapt(libs.hilt.work.compiler)
 
     implementation(libs.room.runtime)
     implementation(libs.room.ktx)
